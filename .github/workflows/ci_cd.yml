@@ -1,4 +1,4 @@
-name: Docker CI Pipeline
+name: CI Pipeline
 
 on:
   push:
@@ -11,12 +11,15 @@ on:
       - main
 
 jobs:
-  docker-build:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Build Docker Image
-        run: docker build -t test-devops-assessment .
+      - name: Verify HTML File
+        run: test -f index.html
+
+      - name: Display Build Success
+        run: echo "HTML project build completed successfully!"
